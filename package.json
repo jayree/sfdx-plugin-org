@@ -30,7 +30,7 @@
     "wrap-ansi": "^10.0.2"
   },
   "devDependencies": {
-    "@oclif/plugin-command-snapshot": "^6.0.13",
+    "@oclif/plugin-command-snapshot": "^6.0.15",
     "@oclif/plugin-help": "^7.0.10",
     "@salesforce/dev-scripts": "^15.0.1",
     "@salesforce/ts-sinon": "^1.4.45",
