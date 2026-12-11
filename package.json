@@ -48,7 +48,7 @@
     "eslint-config-salesforce-typescript": "^7.0.9",
     "eslint-plugin-sf-plugin": "^3.0.4",
     "is-ci": "^4.1.0",
-    "oclif": "^6.0.15",
+    "oclif": "^6.0.19",
     "patch-package": "^8.0.1",
     "prettier": "^3.10.1",
     "pretty-quick": "^4.2.2",
