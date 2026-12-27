@@ -26,7 +26,7 @@ import playwright from 'playwright-chromium';
 import { tabletojson } from 'tabletojson';
 import progress from 'cli-progress';
 import { configSelectors } from '../../../../utils/puppeteer/countrystateconfig.js';
-import { readLaunchOptionsFromProject } from '../../../../utils/puppeteer/utils.js';
+import { login, readLaunchOptionsFromProject } from '../../../../utils/puppeteer/utils.js';
 
 // eslint-disable-next-line no-underscore-dangle
 const __filename = fileURLToPath(import.meta.url);
@@ -96,9 +96,7 @@ export default class UpdateCountry extends SfCommand<void> {
       } else {
         process.stdout.write('.');
       }
-      await page.goto(`${conn.instanceUrl}/secur/frontdoor.jsp?sid=${conn.accessToken as string}`, {
-        waitUntil: 'networkidle',
-      });
+      await login(page, { instanceUrl: conn.instanceUrl, accessToken: conn.accessToken as string });
 
       if (!flags.silent) {
         this.spinner.start('retrieve list of countries');
