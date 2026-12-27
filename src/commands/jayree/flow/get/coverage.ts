@@ -85,7 +85,7 @@ Coverage: 82%
       'number of covered active autolaunched flows and processes': numberOfCoveredActiveAutolaunchedFlowsAndProcesses,
       Coverage: `${Math.floor(
         (numberOfCoveredActiveAutolaunchedFlowsAndProcesses / numberOfActiveAutolaunchedFlowsAndProcesses) * 100,
-      )}%'`,
+      )}%`,
     });
 
     const x = [];
@@ -120,7 +120,7 @@ Coverage: 82%
       orgId: org.getOrgId(),
       Coverage: `${Math.floor(
         (numberOfCoveredActiveAutolaunchedFlowsAndProcesses / numberOfActiveAutolaunchedFlowsAndProcesses) * 100,
-      )}%'`,
+      )}%`,
       numberOfActiveAutolaunchedFlowsAndProcesses,
       numberOfCoveredActiveAutolaunchedFlowsAndProcesses,
       'all active autolaunched flows and processes that don’t have test coverage': uncovered,
