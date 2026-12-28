@@ -18,7 +18,7 @@ import { tabletojson } from 'tabletojson';
 import Debug from 'debug';
 import { ISOData, parseSubdivisions, Subdivision } from '../isodata.js';
 import { configSelectors, deactivateStates } from './countrystateconfig.js';
-import { login, readLaunchOptionsFromProject } from './utils.js';
+import { escapeSelector, login, readLaunchOptionsFromProject } from './utils.js';
 
 const debug = Debug('jayree:x:y');
 
@@ -48,7 +48,7 @@ export class PuppeteerStateTasks {
     element: string,
     newvalue: string,
   ): Promise<'disabled' | 'changed' | 'unchanged'> {
-    element = element.replace(/:/g, '\\:');
+    element = escapeSelector(element);
     const elementCurrentValue = await page.evaluate((s) => {
       const result = document.querySelector<HTMLInputElement>(s);
       if (result != null) {
@@ -83,7 +83,7 @@ export class PuppeteerStateTasks {
     newstate: boolean,
     waitForEnable: boolean,
   ): Promise<'disabled' | 'changed' | 'unchanged'> {
-    element = element.replace(/:/g, '\\:');
+    element = escapeSelector(element);
     const elementCheckedState = await page.evaluate(
       (s) => document.querySelector<HTMLInputElement>(s)?.checked,
       element,
@@ -270,7 +270,7 @@ export class PuppeteerStateTasks {
       this.countrycode as string,
     );
     debug({ editIntValResult });
-    await page.click(setCountrySelector.save.replace(/:/g, '\\:'));
+    await page.click(escapeSelector(setCountrySelector.save));
     await page.waitForSelector('.message.confirmM3', { state: 'visible' });
     return editIntValResult === 'changed' ? true : false;
   }
@@ -341,7 +341,7 @@ export class PuppeteerStateTasks {
 
     debug({ editNameResult, editIsoCodeResult, editIntValResult, editActiveResult, editVisibleResult });
 
-    await page.click(selector.save.replace(/:/g, '\\:'));
+    await page.click(escapeSelector(selector.save));
     await page.waitForSelector('.message.confirmM3', { state: 'visible' });
 
     await page.close();
@@ -388,7 +388,7 @@ export class PuppeteerStateTasks {
     );
     debug({ editVisibleResult, editActiveResult });
 
-    await page.click(selector.save.replace(/:/g, '\\:'));
+    await page.click(escapeSelector(selector.save));
     await page.waitForSelector('.message.confirmM3', { state: 'visible' });
 
     await page.close();

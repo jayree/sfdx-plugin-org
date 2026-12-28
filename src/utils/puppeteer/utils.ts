@@ -91,3 +91,11 @@ export async function login(
   await page.goto(`${auth.instanceUrl}/secur/frontdoor.jsp?sid=${auth.accessToken}`, { waitUntil: 'load', timeout });
   await page.waitForURL((url) => !url.pathname.startsWith('/secur/'), { waitUntil: 'load', timeout });
 }
+
+/**
+ * Escapes the colons of Visualforce ids (e.g. "#configurecountry:form:save") for use in a CSS selector.
+ * Backslashes are escaped too, so that they can not cancel the escaping of a following character.
+ */
+export function escapeSelector(selector: string): string {
+  return selector.replace(/[\\:]/g, '\\$&');
+}
