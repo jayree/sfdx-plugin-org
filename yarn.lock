@@ -1662,7 +1662,7 @@
     "@nodelib/fs.scandir" "2.1.5"
     fastq "^1.6.0"
 
-"@oclif/core@^5.0.0", "@oclif/core@^5.1.12", "@oclif/core@^5.1.20", "@oclif/core@^5.1.8", "@oclif/core@^5.1.9":
+"@oclif/core@^5.0.0", "@oclif/core@^5.1.12", "@oclif/core@^5.1.18", "@oclif/core@^5.1.20", "@oclif/core@^5.1.8", "@oclif/core@^5.1.9":
   version "5.1.20"
   resolved "https://registry.yarnpkg.com/@oclif/core/-/core-5.1.20.tgz#d12c1cfa50224e4d22561251207dd4f5b00b56f6"
   integrity sha512-rNDBHedPqEQv4ywaj9lCOURroG+VN7gduvVpXNADECYPpXMkYPSj23wF7WN2Fto8mbrAXm0s//hYbIMI3so7tg==
@@ -1701,12 +1701,12 @@
     semver "^7.8.6"
     ts-json-schema-generator "^2.9.0"
 
-"@oclif/plugin-help@^7.0.10", "@oclif/plugin-help@^7.0.4":
-  version "7.0.10"
-  resolved "https://registry.yarnpkg.com/@oclif/plugin-help/-/plugin-help-7.0.10.tgz#a346cb3281e00fc5fe1d0c0c7172b37b441d0dad"
-  integrity sha512-MinKzVlVMkggwECYLxZ4ppl/Yb8lm1Ge1In7FU/yuA1LyEXrE3pT1d2LT+3nZfhklo25qO4hczJykEMM4C5/Vw==
+"@oclif/plugin-help@^7.0.16", "@oclif/plugin-help@^7.0.4":
+  version "7.0.16"
+  resolved "https://registry.yarnpkg.com/@oclif/plugin-help/-/plugin-help-7.0.16.tgz#8d702e2464ad5afeb4c834dba2cb2c0b84b55adf"
+  integrity sha512-wVbeYWfBsv6Oe5+pVEweVMHUiaY0BN98liGQcV0wXsU2CaNC0M2ne3LJazqoCoUeeE8ZN5NrfVKX6S9HdyhO0w==
   dependencies:
-    "@oclif/core" "^5.1.12"
+    "@oclif/core" "^5.1.18"
 
 "@oclif/plugin-not-found@^4.0.5":
   version "4.0.7"
