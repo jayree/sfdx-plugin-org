@@ -16,26 +16,16 @@
 import playwright from 'playwright-chromium';
 import { tabletojson } from 'tabletojson';
 import Debug from 'debug';
+import { ISOData, parseSubdivisions, Subdivision } from '../isodata.js';
 import { configSelectors, deactivateStates } from './countrystateconfig.js';
 import { login, readLaunchOptionsFromProject } from './utils.js';
 
 const debug = Debug('jayree:x:y');
 
-type Country = {
-  '3166-2 code': string;
-  'Subdivision name': string;
-  'Local variant': string;
-  'Language code': string;
-  'Romanization system': string;
-  'Parent subdivision': string;
-};
-
-type CountryCode = Country[];
-
 export class PuppeteerStateTasks {
-  public currentAddTask!: Country;
+  public currentAddTask!: Subdivision;
   public currentDeactivateTask!: string;
-  private addTasks!: CountryCode;
+  private addTasks!: Subdivision[];
   private deactivateTasks!: string[];
   private nextAddTaskIndex = -1;
   private nextDeactivateTaskIndex = -1;
@@ -46,9 +36,8 @@ export class PuppeteerStateTasks {
   private countries!: Array<{ name: string; value: string }>;
   private language!: string | undefined;
   private category!: string | undefined;
-  private ISOData!: {
-    [category: string]: CountryCode;
-  };
+  private ISOData!: ISOData;
+  private dataFromFile = false;
 
   public constructor(auth: { instanceUrl: string; accessToken: string }) {
     this.auth = auth;
@@ -127,9 +116,20 @@ export class PuppeteerStateTasks {
     }
   }
 
+  public useDataFromFile(countryCode: string, data: ISOData): void {
+    this.dataFromFile = true;
+    this.countrycode = countryCode;
+    this.countries = [{ name: countryCode, value: countryCode }];
+    this.ISOData = data;
+  }
+
   public async validateParameterCountryCode(
     countrycode: string,
   ): Promise<{ selected: string | undefined; values: Array<{ name: string; value: string }> }> {
+    if (this.dataFromFile) {
+      return { selected: this.countrycode, values: this.countries };
+    }
+
     const page = await this.context.newPage();
 
     try {
@@ -172,36 +172,7 @@ export class PuppeteerStateTasks {
         this.countrycode = countrycode.toUpperCase();
         const table = await page.evaluate(() => document.querySelector('table#subdivision')?.outerHTML);
 
-        const converted = tabletojson.convert(table as string)[0] as Array<{
-          'Subdivision category'?: string;
-          '3166-2 code': string;
-          'Subdivision name': string;
-          'Local variant': string;
-          'Language code': string;
-          'Romanization system': string;
-          'Parent subdivision': string;
-        }>;
-        const jsonParsed: {
-          [key: string]: Array<{
-            'Subdivision category'?: string | undefined;
-            '3166-2 code': string;
-            'Subdivision name': string;
-            'Local variant': string;
-            'Language code': string;
-            'Romanization system': string;
-            'Parent subdivision': string;
-          }>;
-        } = {};
-        if (typeof converted !== 'undefined') {
-          converted.forEach((value) => {
-            const keyval = value['Subdivision category'] as string;
-            delete value['Subdivision category'];
-            jsonParsed[keyval] ??= [];
-            jsonParsed[keyval].push(value);
-          });
-        }
-
-        this.ISOData = jsonParsed;
+        this.ISOData = parseSubdivisions(table ?? '');
       } else {
         this.countrycode = undefined;
       }
@@ -209,6 +180,12 @@ export class PuppeteerStateTasks {
       debug(error);
     }
     await page.close();
+
+    if (!this.countries) {
+      throw new Error(
+        "The countries couldn't be loaded from iso.org. Save the page of the country in your browser and use it with --file.",
+      );
+    }
 
     return { selected: this.countrycode, values: this.countries };
   }
@@ -249,7 +226,7 @@ export class PuppeteerStateTasks {
     return { selected: this.language, values: languagecodes };
   }
 
-  public validateData(): { add: CountryCode; deactivate: string[] } {
+  public validateData(): { add: Subdivision[]; deactivate: string[] } {
     if (this.countrycode === undefined) {
       // throw Error('The country code element was not found');
       throw Error('Expected --countrycode= to be one of: ' + this.countries.map((x) => x.value).toString());

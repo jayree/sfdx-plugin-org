@@ -27,6 +27,7 @@ import { ListrLogger, Listr, PRESET_TIMER, ListrTask, ListrRendererValue } from 
 import { ListrEnquirerPromptAdapter } from '@listr2/prompt-adapter-enquirer';
 import Debug from 'debug';
 import { MyDefaultRenderer } from '../../../../utils/renderer.js';
+import { readSubdivisionsFromFile } from '../../../../utils/isodata.js';
 import { PuppeteerStateTasks } from '../../../../utils/puppeteer/statetasks.js';
 
 // eslint-disable-next-line no-underscore-dangle
@@ -89,6 +90,12 @@ export default class ImportState extends SfCommand<AnyJson> {
       deprecateAliases: true,
       aliases: ['countrycode'],
     }),
+    file: Flags.file({
+      char: 'f',
+      exists: true,
+      summary: messages.getMessage('flags.file.summary'),
+      description: messages.getMessage('flags.file.description'),
+    }),
     category: Flags.string({
       summary: messages.getMessage('flags.category.summary'),
     }),
@@ -104,12 +111,21 @@ export default class ImportState extends SfCommand<AnyJson> {
   public async run(): Promise<AnyJson> {
     const { flags } = await this.parse(ImportState);
 
+    const fileData = flags.file ? await readSubdivisionsFromFile(flags.file) : undefined;
+    if (fileData && flags['country-code'] && flags['country-code'].toUpperCase() !== fileData.countryCode) {
+      throw new Error(`The file contains ${fileData.countryCode}, but --country-code is ${flags['country-code']}.`);
+    }
+
     await flags['target-org'].getConnection(flags['api-version']).refreshAuth();
 
     const taskRunner = new PuppeteerStateTasks({
       accessToken: flags['target-org'].getConnection(flags['api-version']).accessToken as string,
       instanceUrl: flags['target-org'].getConnection(flags['api-version']).instanceUrl,
     });
+
+    if (fileData) {
+      taskRunner.useDataFromFile(fileData.countryCode, fileData.data);
+    }
 
     const mainTasks = new Listr<Context, ListrRendererValue>(
       [
