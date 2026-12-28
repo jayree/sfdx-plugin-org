@@ -26,7 +26,7 @@ import playwright from 'playwright-chromium';
 import { tabletojson } from 'tabletojson';
 import progress from 'cli-progress';
 import { configSelectors } from '../../../../utils/puppeteer/countrystateconfig.js';
-import { login, readLaunchOptionsFromProject } from '../../../../utils/puppeteer/utils.js';
+import { escapeSelector, login, readLaunchOptionsFromProject } from '../../../../utils/puppeteer/utils.js';
 
 // eslint-disable-next-line no-underscore-dangle
 const __filename = fileURLToPath(import.meta.url);
@@ -59,7 +59,7 @@ export default class UpdateCountry extends SfCommand<void> {
     const page = await context.newPage();
 
     const setHTMLInputElementValue = async (newvalue: string, element: string): Promise<void> => {
-      element = element.replace(/:/g, '\\:');
+      element = escapeSelector(element);
       const elementDisabled = await page.evaluate<boolean, string>((s) => {
         const result = document.querySelector<HTMLInputElement>(s);
         if (result != null) {
@@ -161,7 +161,7 @@ export default class UpdateCountry extends SfCommand<void> {
         const setCountrySelector = configSelectors.setCountry;
         await setHTMLInputElementValue(countryCode, setCountrySelector.editIntVal);
 
-        await page.click(setCountrySelector.save.replace(/:/g, '\\:'));
+        await page.click(escapeSelector(setCountrySelector.save));
         await page.waitForSelector('.message.confirmM3', { state: 'visible' });
       }
     } finally {
