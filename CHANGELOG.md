@@ -1,3 +1,10 @@
+## [2.1.0](https://github.com/jayree/sfdx-plugin-org/compare/2.0.23...2.1.0) (2026-12-28)
+
+
+### Features
+
+* read the states from a saved iso.org page with --file ([#1626](https://github.com/jayree/sfdx-plugin-org/issues/1626)) ([48f7eaf](https://github.com/jayree/sfdx-plugin-org/commit/48f7eaf34aa06a322afdee33a061c15ad91a09bc))
+
 ## [2.0.23](https://github.com/jayree/sfdx-plugin-org/compare/2.0.22...2.0.23) (2026-12-28)
 
 
