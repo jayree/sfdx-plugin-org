@@ -1,3 +1,10 @@
+## [2.1.9](https://github.com/jayree/sfdx-plugin-org/compare/2.1.8...2.1.9) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** bump wrap-ansi from 10.0.2 to 11.0.0 ([#1627](https://github.com/jayree/sfdx-plugin-org/issues/1627)) ([3d82f6b](https://github.com/jayree/sfdx-plugin-org/commit/3d82f6b5f435819bec9670a648b8d2fddc333414))
+
 ## [2.1.8](https://github.com/jayree/sfdx-plugin-org/compare/2.1.7...2.1.8) (2026-12-28)
 
 
