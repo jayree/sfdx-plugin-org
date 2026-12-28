@@ -1,3 +1,10 @@
+## [2.1.3](https://github.com/jayree/sfdx-plugin-org/compare/2.1.2...2.1.3) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** bump @salesforce/sf-plugins-core from 13.0.9 to 13.0.15 ([#1605](https://github.com/jayree/sfdx-plugin-org/issues/1605)) ([f37d72d](https://github.com/jayree/sfdx-plugin-org/commit/f37d72d0d5bf12a6516e000a4b936f7f0bd07a94))
+
 ## [2.1.2](https://github.com/jayree/sfdx-plugin-org/compare/2.1.1...2.1.2) (2026-12-28)
 
 
