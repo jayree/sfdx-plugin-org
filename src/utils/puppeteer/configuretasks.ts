@@ -17,7 +17,7 @@ import playwright from 'playwright-chromium';
 import chalk from 'chalk';
 import Debug from 'debug';
 import { SfProject } from '@salesforce/core';
-import { readLaunchOptionsFromProject } from './utils.js';
+import { login, readLaunchOptionsFromProject } from './utils.js';
 
 const debug = Debug('jayree:org:configure');
 
@@ -301,11 +301,9 @@ export class PuppeteerConfigureTasks {
       this.browser = await playwright['chromium'].launch(await readLaunchOptionsFromProject());
       this.context = await this.browser.newContext();
 
-      const login = await this.context.newPage();
-      await login.goto(`${this.auth.instanceUrl}/secur/frontdoor.jsp?sid=${this.auth.accessToken}`, {
-        waitUntil: 'networkidle',
-        timeout: 300_000,
-      });
+      const page = await this.context.newPage();
+      await login(page, this.auth);
+      await page.close();
     }
   }
 

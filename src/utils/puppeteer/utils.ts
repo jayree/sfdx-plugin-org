@@ -78,3 +78,16 @@ export async function readLaunchOptionsFromProject(): Promise<playwright.LaunchO
   }
   return LaunchOptions;
 }
+
+/**
+ * Signs in and waits until the redirects behind frontdoor.jsp are done.
+ * Lightning keeps connections open, so waiting for "networkidle" never ends there.
+ */
+export async function login(
+  page: playwright.Page,
+  auth: { instanceUrl: string; accessToken: string },
+  timeout = 300_000,
+): Promise<void> {
+  await page.goto(`${auth.instanceUrl}/secur/frontdoor.jsp?sid=${auth.accessToken}`, { waitUntil: 'load', timeout });
+  await page.waitForURL((url) => !url.pathname.startsWith('/secur/'), { waitUntil: 'load', timeout });
+}

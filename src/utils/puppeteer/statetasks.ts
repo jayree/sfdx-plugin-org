@@ -17,7 +17,7 @@ import playwright from 'playwright-chromium';
 import { tabletojson } from 'tabletojson';
 import Debug from 'debug';
 import { configSelectors, deactivateStates } from './countrystateconfig.js';
-import { readLaunchOptionsFromProject } from './utils.js';
+import { login, readLaunchOptionsFromProject } from './utils.js';
 
 const debug = Debug('jayree:x:y');
 
@@ -441,11 +441,9 @@ export class PuppeteerStateTasks {
     if (!this.browser) {
       this.browser = await playwright['chromium'].launch(await readLaunchOptionsFromProject());
       this.context = await this.browser.newContext();
-      const login = await this.context.newPage();
-      await login.goto(`${this.auth.instanceUrl}/secur/frontdoor.jsp?sid=${this.auth.accessToken}`, {
-        waitUntil: 'networkidle',
-        timeout: 300_000,
-      });
+      const page = await this.context.newPage();
+      await login(page, this.auth);
+      await page.close();
     }
   }
 }
