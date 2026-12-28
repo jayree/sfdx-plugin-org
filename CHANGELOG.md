@@ -1,3 +1,10 @@
+## [2.1.8](https://github.com/jayree/sfdx-plugin-org/compare/2.1.7...2.1.8) (2026-12-28)
+
+
+### Bug Fixes
+
+* escape backslashes in selectors ([#1633](https://github.com/jayree/sfdx-plugin-org/issues/1633)) ([d48b561](https://github.com/jayree/sfdx-plugin-org/commit/d48b5615cd0e0077f128e350807efd6a05c4a229))
+
 ## [2.1.7](https://github.com/jayree/sfdx-plugin-org/compare/2.1.6...2.1.7) (2026-12-28)
 
 
