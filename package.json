@@ -27,7 +27,7 @@
     "playwright-chromium": "^1.66.1",
     "tabletojson": "4.1.17",
     "tslib": "^2.9.1",
-    "wrap-ansi": "^10.0.2"
+    "wrap-ansi": "^11.0.0"
   },
   "devDependencies": {
     "@oclif/plugin-command-snapshot": "^6.0.19",
