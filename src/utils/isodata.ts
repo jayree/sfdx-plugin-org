@@ -49,7 +49,7 @@ export async function readSubdivisionsFromFile(file: string): Promise<{ countryC
   const countryCode = /^([A-Z]{2})-/.exec(Object.values(data)[0]?.[0]['3166-2 code'] ?? '')?.[1];
   if (!countryCode) {
     throw new Error(
-      `No subdivisions found in ${file}. Open the country on https://www.iso.org/obp/ui/ and save it as "Webpage, Complete".`,
+      `No subdivisions found in ${file}. Open the country on https://www.iso.org/obp/ui/ and save it in Chrome or Firefox as "Webpage, Complete". Safari only saves the page without its data.`,
     );
   }
   return { countryCode, data };

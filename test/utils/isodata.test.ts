@@ -42,7 +42,7 @@ describe('isodata', () => {
     try {
       await readSubdivisionsFromFile('README.md');
     } catch (error) {
-      expect((error as Error).message).to.contain('Webpage, Complete');
+      expect((error as Error).message).to.contain('Chrome or Firefox');
       return;
     }
     expect.fail('expected an error');
