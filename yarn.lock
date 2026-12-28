@@ -3551,13 +3551,14 @@ cli-truncate@^4.0.0:
     slice-ansi "^5.0.0"
     string-width "^7.0.0"
 
-cli-truncate@^6.0.0, cli-truncate@^6.2.0:
-  version "6.2.0"
-  resolved "https://registry.yarnpkg.com/cli-truncate/-/cli-truncate-6.2.0.tgz#d82f0601a62cd11c4fea53c67fd0b02b541f9d5b"
-  integrity sha512-5uyZew3nYoDgyltqSI8OER6DuyecorYOSVDAXl9wQ9Y8Re/HaQ/5qP0HmTUOUQqmvtpB+mlsf1gG/FUS3U1gLQ==
+cli-truncate@^6.0.0, cli-truncate@^6.2.0, cli-truncate@^6.2.1:
+  version "6.2.1"
+  resolved "https://registry.yarnpkg.com/cli-truncate/-/cli-truncate-6.2.1.tgz#c38fb49add6623adf408969c9d13aa14b935b353"
+  integrity sha512-9XyA3V3uYEqGN+KxWsa5fFnE6ONab9+nkyhUzJNRDMxZc13FHooOQYoJ41U/g2rlQoeHoOEGgk2qh0VRKR99TA==
   dependencies:
     slice-ansi "^10.0.0"
     string-width "^8.3.0"
+    strip-ansi "^7.2.0"
 
 cli-width@^4.1.0:
   version "4.1.0"
