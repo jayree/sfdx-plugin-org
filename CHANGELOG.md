@@ -1,3 +1,10 @@
+## [2.1.2](https://github.com/jayree/sfdx-plugin-org/compare/2.1.1...2.1.2) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** bump @salesforce/core from 9.6.0 to 9.8.3 ([#1620](https://github.com/jayree/sfdx-plugin-org/issues/1620)) ([86dd76f](https://github.com/jayree/sfdx-plugin-org/commit/86dd76fe0de6d6f2dedaad8eaa1835ab8ec3653d))
+
 ## [2.1.1](https://github.com/jayree/sfdx-plugin-org/compare/2.1.0...2.1.1) (2026-12-28)
 
 
