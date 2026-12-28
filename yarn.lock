@@ -7109,17 +7109,17 @@ pkg-dir@^4.1.0:
   dependencies:
     find-up "^4.0.0"
 
-playwright-chromium@^1.65.1:
-  version "1.65.1"
-  resolved "https://registry.yarnpkg.com/playwright-chromium/-/playwright-chromium-1.65.1.tgz#e78fb2568f0e4beeb8e5ba329ceb64f988cf6265"
-  integrity sha512-XsGj9GBKk20UQVlwjbiSmArmTfNTrqbEw5SzTnV3J1uQCztQRsiPScSdiC2KoYuN3ItTN8/+IciM9/t/e9GctA==
+playwright-chromium@^1.66.1:
+  version "1.66.1"
+  resolved "https://registry.yarnpkg.com/playwright-chromium/-/playwright-chromium-1.66.1.tgz#3a4dd7609c9289bb837480164b59d864f5a918ef"
+  integrity sha512-PEeU0lLZ7W/Ii6rPrQbi1z5ry0SCAEpoPMGDBoy8eIXnAAj3s+IO0coGFMG4KXw8JXl5jftBPrthC3tc26wRKA==
   dependencies:
-    playwright-core "1.65.1"
+    playwright-core "1.66.1"
 
-playwright-core@1.65.1:
-  version "1.65.1"
-  resolved "https://registry.yarnpkg.com/playwright-core/-/playwright-core-1.65.1.tgz#ea9d4983fbe419d51b469c8d8453a74f0aaab60a"
-  integrity sha512-hqPpz7blSMPxWVdoeE1yiBSzXsKiVOd2k+kjCvmUywD2GPO2Dd9HfcWnq9NN0GHbNZDFgZ9JfBFr+X5/BLo0qw==
+playwright-core@1.66.1:
+  version "1.66.1"
+  resolved "https://registry.yarnpkg.com/playwright-core/-/playwright-core-1.66.1.tgz#4517860d083771a4db40385c87cdf79653671a97"
+  integrity sha512-lP5efAl+gYWinAxY57w9Nmrx84KG5xTxwNkMp+wygEFVXHLLjSIoVqRqW0DgJlLcTdr4qOKjyiyMb3tLHxJBAg==
 
 plist@^3.0.2:
   version "3.1.1"
