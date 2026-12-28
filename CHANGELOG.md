@@ -1,3 +1,10 @@
+## [2.0.23](https://github.com/jayree/sfdx-plugin-org/compare/2.0.22...2.0.23) (2026-12-28)
+
+
+### Bug Fixes
+
+* do not wait for network idle after the login ([#1625](https://github.com/jayree/sfdx-plugin-org/issues/1625)) ([d0722b0](https://github.com/jayree/sfdx-plugin-org/commit/d0722b08f49844c3cefbed61d5fe602e73fd0de0))
+
 ## [2.0.22](https://github.com/jayree/sfdx-plugin-org/compare/2.0.21...2.0.22) (2026-12-28)
 
 
