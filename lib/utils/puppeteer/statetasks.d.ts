@@ -1,14 +1,6 @@
-type Country = {
-    '3166-2 code': string;
-    'Subdivision name': string;
-    'Local variant': string;
-    'Language code': string;
-    'Romanization system': string;
-    'Parent subdivision': string;
-};
-type CountryCode = Country[];
+import { ISOData, Subdivision } from '../isodata.js';
 export declare class PuppeteerStateTasks {
-    currentAddTask: Country;
+    currentAddTask: Subdivision;
     currentDeactivateTask: string;
     private addTasks;
     private deactivateTasks;
@@ -22,12 +14,14 @@ export declare class PuppeteerStateTasks {
     private language;
     private category;
     private ISOData;
+    private dataFromFile;
     constructor(auth: {
         instanceUrl: string;
         accessToken: string;
     });
     private static setHTMLInputElementValue;
     private static setHTMLInputElementChecked;
+    useDataFromFile(countryCode: string, data: ISOData): void;
     validateParameterCountryCode(countrycode: string): Promise<{
         selected: string | undefined;
         values: Array<{
@@ -44,7 +38,7 @@ export declare class PuppeteerStateTasks {
         values: string[] | undefined;
     };
     validateData(): {
-        add: CountryCode;
+        add: Subdivision[];
         deactivate: string[];
     };
     setCountryIntegrationValue(): Promise<boolean>;
@@ -55,4 +49,3 @@ export declare class PuppeteerStateTasks {
     close(): Promise<void>;
     open(): Promise<void>;
 }
-export {};

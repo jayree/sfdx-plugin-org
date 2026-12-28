@@ -27,8 +27,18 @@
     "alias": [],
     "command": "jayree:org:configure:state",
     "flagAliases": ["apiversion", "countrycode", "targetusername", "u"],
-    "flagChars": ["o"],
-    "flags": ["api-version", "category", "concurrent", "country-code", "flags-dir", "json", "language", "target-org"],
+    "flagChars": ["f", "o"],
+    "flags": [
+      "api-version",
+      "category",
+      "concurrent",
+      "country-code",
+      "file",
+      "flags-dir",
+      "json",
+      "language",
+      "target-org"
+    ],
     "plugin": "@jayree/sfdx-plugin-org"
   },
   {
