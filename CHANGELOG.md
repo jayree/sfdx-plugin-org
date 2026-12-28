@@ -1,3 +1,10 @@
+## [2.1.6](https://github.com/jayree/sfdx-plugin-org/compare/2.1.5...2.1.6) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** bump cli-truncate from 6.2.0 to 6.2.1 ([#1628](https://github.com/jayree/sfdx-plugin-org/issues/1628)) ([03fa1b7](https://github.com/jayree/sfdx-plugin-org/commit/03fa1b7fed751e9cdcd4a838f20fc027a2ad3ed1))
+
 ## [2.1.5](https://github.com/jayree/sfdx-plugin-org/compare/2.1.4...2.1.5) (2026-12-28)
 
 
