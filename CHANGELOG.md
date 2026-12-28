@@ -1,3 +1,10 @@
+## [2.1.4](https://github.com/jayree/sfdx-plugin-org/compare/2.1.3...2.1.4) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** bump playwright-chromium from 1.65.1 to 1.66.1 ([#1617](https://github.com/jayree/sfdx-plugin-org/issues/1617)) ([28fece5](https://github.com/jayree/sfdx-plugin-org/commit/28fece5c347b08b78f8be0b5e966107b2347a156))
+
 ## [2.1.3](https://github.com/jayree/sfdx-plugin-org/compare/2.1.2...2.1.3) (2026-12-28)
 
 
