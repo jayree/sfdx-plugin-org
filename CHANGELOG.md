@@ -1,3 +1,10 @@
+## [2.0.22](https://github.com/jayree/sfdx-plugin-org/compare/2.0.21...2.0.22) (2026-12-28)
+
+
+### Bug Fixes
+
+* remove the stray apostrophe from the flow coverage ([#1624](https://github.com/jayree/sfdx-plugin-org/issues/1624)) ([1e39cc6](https://github.com/jayree/sfdx-plugin-org/commit/1e39cc6447f808589bca51c1b133f6696ffe4609))
+
 ## [2.0.21](https://github.com/jayree/sfdx-plugin-org/compare/v2.0.20...2.0.21) (2026-12-27)
 
 
